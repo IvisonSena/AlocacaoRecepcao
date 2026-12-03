@@ -3,10 +3,10 @@ const DEFAULT_SHEET_URLS={
   [URL_KEY]:"https://docs.google.com/spreadsheets/d/e/2PACX-1vSXrWQKsNIErk9UgjtXu8xyeg4EHmuZWo3au1TZ5UQKnJOkHV1ut8Cbd7obKR1NrHSwhKmlOz86dp3q/pub?gid=1889862645&single=true&output=csv",
   [COURSES_URL_KEY]:"https://docs.google.com/spreadsheets/d/e/2PACX-1vSXrWQKsNIErk9UgjtXu8xyeg4EHmuZWo3au1TZ5UQKnJOkHV1ut8Cbd7obKR1NrHSwhKmlOz86dp3q/pub?gid=2016455588&single=true&output=csv",
   [PRACTICES_URL_KEY]:"https://docs.google.com/spreadsheets/d/e/2PACX-1vSXrWQKsNIErk9UgjtXu8xyeg4EHmuZWo3au1TZ5UQKnJOkHV1ut8Cbd7obKR1NrHSwhKmlOz86dp3q/pub?gid=1423001023&single=true&output=csv",
-  [DAYS_OFF_URL_KEY]:"https://docs.google.com/spreadsheets/d/e/2PACX-1vSXrWQKsNIErk9UgjtXu8xyeg4EHmuZWo3au1TZ5UQKnJOkHV1ut8Cbd7obKR1NrHSwhKmlOz86dp3q/pubhtml?gid=957570449&single=true",
+  [DAYS_OFF_URL_KEY]:"https://docs.google.com/spreadsheets/d/e/2PACX-1vSXrWQKsNIErk9UgjtXu8xyeg4EHmuZWo3au1TZ5UQKnJOkHV1ut8Cbd7obKR1NrHSwhKmlOz86dp3q/pub?gid=957570449&single=true&output=csv",
   [CONTACTS_URL_KEY]:"https://docs.google.com/spreadsheets/d/e/2PACX-1vSXrWQKsNIErk9UgjtXu8xyeg4EHmuZWo3au1TZ5UQKnJOkHV1ut8Cbd7obKR1NrHSwhKmlOz86dp3q/pub?gid=1735062026&single=true&output=csv"
 };
-Object.entries(DEFAULT_SHEET_URLS).forEach(([key,url])=>{if(!localStorage.getItem(key))localStorage.setItem(key,url)});
+Object.entries(DEFAULT_SHEET_URLS).forEach(([key,url])=>{const current=localStorage.getItem(key);if(!current||(key===DAYS_OFF_URL_KEY&&current.includes("pubhtml?gid=957570449")))localStorage.setItem(key,url)});
 const state={selected:todayISO(),month:new Date(),notesMonth:new Date(),period:"Todos",rows:loadRows(),courses:loadCourses(),practices:loadPractices(),daysOff:loadDaysOff(),contacts:loadContacts(),calendarNotes:loadCalendarNotes()};
 const $=s=>document.querySelector(s);const $$=s=>[...document.querySelectorAll(s)];
 function todayISO(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
